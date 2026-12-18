@@ -1,0 +1,10 @@
+node_modules/
+.next/
+coverage/
+dist/
+preview/react/dist/
+icons/index.esm.js
+icons/generated-esm/
+*.log
+.env*
+!.env.example

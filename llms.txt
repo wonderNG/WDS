@@ -1,0 +1,82 @@
+# Design System
+
+> Material Design 3 visual foundation (with Untitled UI as a secondary reference). Seed: #68448E. Brand font: "Source Sans 3", system-ui, sans-serif. Generated from css/tokens.css and tokens/*.json.
+
+## Core Rules (from AGENTS.md)
+
+- **Never hardcode** colors, spacing, radii, strokes, font sizes, line heights, tracking, or opacities. Always use CSS variables or `.type-*` classes from `css/tokens.css`.
+- **Never use `--ref-color-*` in components.** Use semantic `--color-*` roles only.
+- **Pair fills and text**: Always match `--color-<role>` with `--color-on-<role>` (e.g. `--color-primary` + `--color-on-primary`, `--color-secondary-container` + `--color-on-secondary-container`).
+- **Light & dark**: Never branch on theme inside a component; semantic `--color-*` tokens switch automatically via `:root[data-theme="dark"]` and `prefers-color-scheme: dark`.
+- **Focus**: Always visible—ring in `--color-primary`, width `--stroke-thick`, offset `--stroke-thick`, outside the component.
+- **States**: Use state-layer overlays in the content color at `--state-hover`, `--state-focus`, `--state-pressed`, `--state-dragged`, and disabled tokens `--state-disabled-container` / `--state-disabled-content`.
+- **Icons**: Use Material Symbols Rounded. Keep icon assets local as SVGs; never fetch them at runtime or render them as ligature text. File type badges use the custom File type icon component.
+
+## Icon Catalog
+
+- The local Rounded, weight 400 registry contains 110 symbols listed in [icons/manifest.json](icons/manifest.json).
+- React usage: `import { Icon } from "design-system/icons"`; styles come from `design-system/icons.css` and use tokens.
+- Add catalog names to the manifest and run `npm run icons:sync` to regenerate local SVGs and React exports.
+
+## Available CSS Tokens (from css/tokens.css)
+
+### Semantic Colors
+`--color-primary`, `--color-on-primary`, `--color-primary-container`, `--color-on-primary-container`, `--color-secondary`, `--color-on-secondary`, `--color-secondary-container`, `--color-on-secondary-container`, `--color-tertiary`, `--color-on-tertiary`, `--color-tertiary-container`, `--color-on-tertiary-container`, `--color-error`, `--color-on-error`, `--color-error-container`, `--color-on-error-container`, `--color-success`, `--color-on-success`, `--color-success-container`, `--color-on-success-container`, `--color-warning`, `--color-on-warning`, `--color-warning-container`, `--color-on-warning-container`, `--color-info`, `--color-on-info`, `--color-info-container`, `--color-on-info-container`, `--color-background`, `--color-on-background`, `--color-surface`, `--color-on-surface`, `--color-surface-variant`, `--color-on-surface-variant`, `--color-surface-dim`, `--color-surface-bright`, `--color-surface-container-lowest`, `--color-surface-container-low`, `--color-surface-container`, `--color-surface-container-high`, `--color-surface-container-highest`, `--color-outline`, `--color-outline-variant`, `--color-inverse-surface`, `--color-inverse-on-surface`, `--color-inverse-primary`, `--color-scrim`, `--color-shadow`
+
+### Typography Classes
+`.type-display-large`, `.type-display-medium`, `.type-display-small`, `.type-headline-large`, `.type-headline-medium`, `.type-headline-small`, `.type-title-large`, `.type-title-medium`, `.type-title-small`, `.type-body-large`, `.type-body-medium`, `.type-body-small`, `.type-label-large`, `.type-label-medium`, `.type-label-small`
+
+### Spacing, Shape, Stroke & Elevation
+- Spacing: `--space-0`, `--space-1`, `--space-2`, `--space-3`, `--space-4`, `--space-5`, `--space-6`, `--space-8`, `--space-10`, `--space-12`, `--space-14`, `--space-16`
+- Shape: `--shape-none`, `--shape-extra-small`, `--shape-small`, `--shape-medium`, `--shape-large`, `--shape-extra-large`, `--shape-full`
+- Stroke: `--stroke-thin`, `--stroke-thick`
+- Elevation: `--elevation-0`, `--elevation-1`, `--elevation-2`, `--elevation-3`, `--elevation-4`, `--elevation-5`
+
+### Interaction State Opacities
+`--state-hover`, `--state-focus`, `--state-pressed`, `--state-dragged`, `--state-disabled-content`, `--state-disabled-container`
+
+### Font Primitives
+`--font-family-brand`, `--font-weight-light`, `--font-weight-regular`, `--font-weight-medium`, `--font-weight-semibold`, `--font-weight-bold`, `--font-size-11`, `--font-size-12`, `--font-size-14`, `--font-size-16`, `--font-size-22`, `--font-size-24`, `--font-size-28`, `--font-size-32`, `--font-size-36`, `--font-size-45`, `--font-size-57`, `--font-line-height-16`, `--font-line-height-20`, `--font-line-height-24`, `--font-line-height-28`, `--font-line-height-32`, `--font-line-height-36`, `--font-line-height-40`, `--font-line-height-44`, `--font-line-height-52`, `--font-line-height-64`, `--font-tracking-tight`, `--font-tracking-normal`, `--font-tracking-wide`, `--font-tracking-wider`
+
+## Documentation & Build Outputs
+
+- [AGENTS.md](AGENTS.md): Full rules for AI agents and humans building UI.
+- [docs/packaging.md](docs/packaging.md): Distribution, theme, icon, and license decisions.
+- [css/tokens.css](css/tokens.css): Generated CSS custom properties (light & dark) and `.type-*` classes.
+- [tokens/system.light.json](tokens/system.light.json): W3C DTCG semantic light color tokens.
+- [tokens/system.dark.json](tokens/system.dark.json): W3C DTCG semantic dark color tokens.
+- [tokens/layout.json](tokens/layout.json): W3C DTCG spacing, shape, stroke, elevation, typography, and state tokens.
+- [tokens/reference.json](tokens/reference.json): W3C DTCG raw tonal palettes (reference only).
+- [icons/manifest.json](icons/manifest.json): curated Material Symbols Rounded names.
+
+## Component Specs
+
+- [Alert / Banner](docs/components/alert.md): An inline status message that communicates important information, warnings, errors, or confirmations within a page or form.
+- [Avatar](docs/components/avatar.md): A circular representation of a user or entity, displaying an image, initials, or a fallback icon, with an optional status indicator and overlapping group layout.
+- [Badge](docs/components/badge.md): A small dot or count placed on top of another element to show something new or unread.
+- [Breadcrumbs](docs/components/breadcrumbs.md): A horizontal trail showing the current page's location in the site hierarchy.
+- [Button](docs/components/button.md): Triggers an action. Four visual variants, five states. Pill-shaped, built from tokens only.
+- [Card](docs/components/card.md): A surface container that groups related content and actions. Three visual variants (`elevated`, `filled`, `outlined`), plus an optional `interactive` mode.
+- [Checkbox](docs/components/checkbox.md): A control for selecting zero, one or several options. Three values (`unchecked`, `checked`, `indeterminate`), six states.
+- [Chip](docs/components/chip.md): A compact, interactive element for filtering, choosing or removing an item.
+- [Dialog](docs/components/dialog.md): A modal overlay for critical decisions, confirmations, or focused short forms.
+- [Divider](docs/components/divider.md): A thin line that separates content, horizontally or vertically.
+- [File type icon](docs/components/file-type-icon.md): A static document-shaped badge with a folded corner and a short extension label (`PDF`, `DOC`, `XLS`, `PPT`, `IMG`, `VID`, `ZIP`, `CODE`, `GENERIC`), colored using semantic System pairs.
+- [Icon button](docs/components/icon-button.md): A button with only an icon. Same four variants, five states and state-layer behavior as Button; circular.
+- [Icon](docs/components/icon.md): A decorative or labeled SVG symbol from the local Material Symbols Rounded catalog.
+- [Controls with labels](docs/components/labeled-controls.md): A checkbox, radio or switch combined with its label and optional supporting text. This is the form you use in practice; the bare controls are its parts.
+- [List row](docs/components/list-row.md): A standalone horizontal row for settings, menus, file lists, or selectable items. Supports static display or interactive click/focus states.
+- [Menu](docs/components/menu.md): A floating list of actions or choices anchored to a trigger (such as an Icon button, Select, or Phone field).
+- [Navigation](docs/components/navigation.md): App-shell navigation consisting of a **Top app bar** and a **Sidebar** drawer.
+- [Phone field](docs/components/phone-field.md): A unified single-container phone number input combining a country/dial-code selector (`Menu`) and a telephone number input inside one `Text field` (`filled` or `outlined`).
+- [Progress](docs/components/progress.md): Visualizes ongoing operations or loading placeholders. Three forms: **Linear bar**, **Circular spinner**, and **Skeleton**.
+- [Radio](docs/components/radio.md): A control for choosing exactly one option from a group. Two values, six states.
+- [Select](docs/components/select.md): A single-line picker for choosing one option from a `Menu`. Composes `Text field` (`filled` or `outlined`) with a trailing dropdown chevron and an attached `Menu`.
+- [Switch](docs/components/switch.md): An immediate on/off setting. Two values, five states. There is no error state: a switch that must be on is a checkbox.
+- [Table](docs/components/table.md): A structured grid for displaying and comparing tabular data, with optional row selection (`Checkbox`) and hover state layers.
+- [Tabs](docs/components/tabs.md): Horizontal navigation for switching between related views at the same level. Three variants: `underline` (default), `pill`, and `enclosed`.
+- [Tag](docs/components/tag.md): A static label that shows a status or a category. It is not interactive.
+- [Text area](docs/components/text-area.md): A multi-line Text field. Same variants, states and colors as Text field; the differences are below.
+- [Text field](docs/components/text-field.md): A single-line text input with a label, optional icons and supporting text. Two variants: `filled` and `outlined`.
+- [Toast / Snackbar](docs/components/toast.md): A brief, transient notification anchored to the bottom of the viewport, with an optional single action and dismiss button.
+- [Tooltip](docs/components/tooltip.md): A compact floating label that explains an icon button or control on hover or keyboard focus.

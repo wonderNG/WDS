@@ -1,0 +1,73 @@
+{
+  "name": "design-system",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Material 3 design system with W3C DTCG tokens, component specifications, and CSS outputs.",
+  "license": "Apache-2.0",
+  "files": [
+    "AGENTS.md",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "llms.txt",
+    "css/tokens.css",
+    "tokens/*.json",
+    "docs/components/*.md",
+    "docs/packaging.md",
+    "icons/manifest.json",
+    "icons/index.js",
+    "icons/index.d.ts",
+    "icons/icons.css",
+    "icons/generated/*.js",
+    "icons/material-symbols/LICENSE",
+    "icons/material-symbols/rounded/*.svg",
+    "react/styles.css",
+    "dist/react/*.js",
+    "dist/react/*.d.ts",
+    "dist/icons/index.js",
+    "dist/icons/index.d.ts",
+    "dist/icons/generated/*.js"
+  ],
+  "exports": {
+    "./tokens.css": "./css/tokens.css",
+    "./tokens/system.light.json": "./tokens/system.light.json",
+    "./tokens/system.dark.json": "./tokens/system.dark.json",
+    "./tokens/layout.json": "./tokens/layout.json",
+    "./icons": {
+      "types": "./icons/index.d.ts",
+      "default": "./icons/index.js"
+    },
+    "./icons.css": "./icons/icons.css",
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "default": "./dist/react/index.js"
+    },
+    "./react/styles.css": "./react/styles.css"
+  },
+  "sideEffects": [
+    "./css/tokens.css",
+    "./icons/icons.css",
+    "./react/styles.css"
+  ],
+  "scripts": {
+    "tokens": "node scripts/generate-tokens.cjs",
+    "preview": "node scripts/build-preview.cjs",
+    "react:dev": "vite --config preview/react/vite.config.mts --open",
+    "build": "npm run tokens && npm run icons:sync && npm run react:build && npm run preview",
+    "react:build": "tsc -p react/tsconfig.json && node scripts/copy-react-icons.cjs",
+    "prepare": "npm run build",
+    "icons:sync": "node scripts/sync-icons.cjs"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "devDependencies": {
+    "@material-symbols/svg-400": "0.51.0",
+    "@material/material-color-utilities": "0.3.0",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "react-dom": "^19.3.1",
+    "typescript": "5.9.3",
+    "vite": "^8.4.4"
+  }
+}

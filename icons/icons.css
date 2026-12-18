@@ -1,0 +1,17 @@
+.ds-icon {
+	display: inline-block;
+	fill: currentColor;
+	flex: none;
+	vertical-align: middle;
+}
+
+.ds-icon--s {
+	width: var(--space-5);
+	height: var(--space-5);
+}
+
+.ds-icon--m,
+.ds-icon--l {
+	width: var(--space-6);
+	height: var(--space-6);
+}
