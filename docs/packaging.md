@@ -6,6 +6,7 @@
 - Keep the root package named `design-system` and `private: true` for now. This supports GitHub-based installation and prevents accidental publishing to the npm registry.
 - Expose the CSS tokens and semantic DTCG token files from the package root.
 - Build the first framework adapter for React, matching the Next.js ticket platform. React is a peer dependency; the UI styles use the exported CSS tokens and do not require Tailwind.
+- `design-system/react` is an explicit Client Component entry point for Next.js App Router. It is safe to import from a Server Component; components hydrate on the client, with initial markup server-rendered. Callback props must originate in a Client Component. `design-system/icons` and token/CSS entry points do not declare a client boundary.
 - Implement the documented component specs in the React adapter before calling the package ready for product use.
 - The adapter source is `react/index.tsx`; compiled CommonJS and TypeScript declarations are generated under `dist/react/` during `npm run build` / Git dependency preparation.
 - Import `design-system/tokens.css` and `design-system/react/styles.css` from the product's global stylesheet, then import components from `design-system/react`.

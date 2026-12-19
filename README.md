@@ -37,7 +37,7 @@ The package exposes generated tokens, local icons, and the React components. Onc
 @import "design-system/react/styles.css";
 ```
 
-React components are available from `design-system/react`. They use the same semantic CSS variables as the HTML preview; applications can override those variables with their own light and dark token sets.
+React components are available from `design-system/react`. This is a **Client Component entry point** for Next.js App Router: import the components directly from Server Components, and Next.js will establish the client boundary and server-render their initial markup. Components with callback props (`onClick`, `on-value-change`, and similar) need those callbacks to be defined in a Client Component; ordinary functions cannot be passed from a Server Component across the boundary. Server-rendered components may be passed through supported `children` slots. The adapter uses the same semantic CSS variables as the HTML preview; applications can override those variables with their own light and dark token sets.
 
 ```tsx
 import { Button, TextField, Dialog } from "design-system/react";

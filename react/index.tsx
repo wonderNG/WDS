@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { Icon, type IconName } from "../icons";
 
@@ -84,7 +86,8 @@ export function Card({ variant = "outlined", interactive = false, state, href, c
 	const disabled = state === "disabled";
 	const classes = cx("ds-card", `ds-card--${variant}`, interactive && "ds-card--interactive", stateClass(state), className);
 	if (href) return <a {...(props as React.AnchorHTMLAttributes<HTMLAnchorElement>)} href={href} aria-disabled={disabled || undefined} tabIndex={disabled ? -1 : props.tabIndex} className={classes}>{children}</a>;
-	return <div {...props} role={interactive ? "button" : props.role} aria-disabled={interactive ? disabled : undefined} tabIndex={interactive ? (disabled ? -1 : props.tabIndex ?? 0) : props.tabIndex} className={classes} onKeyDown={(event) => { onKeyDown?.(event); if (interactive && !disabled && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); event.currentTarget.click(); } }}>{children}</div>;
+	if (!interactive) return <div {...props} className={classes}>{children}</div>;
+	return <div {...props} role="button" aria-disabled={disabled || undefined} tabIndex={disabled ? -1 : props.tabIndex ?? 0} className={classes} onKeyDown={(event) => { onKeyDown?.(event); if (!disabled && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); event.currentTarget.click(); } }}>{children}</div>;
 }
 
 export interface TextFieldProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size"> {
