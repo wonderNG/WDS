@@ -58,6 +58,13 @@ These are decisions, not mistakes. Follow the spec, not Material's defaults.
 
 Keep the same props and state names. Re-implement the component from its spec and the tokens, then compare against the HTML preview and the React adapter. Platform differences (focus handling, animation, accessibility APIs) are expected; the visual result is not allowed to drift.
 
+## Using in a React / Next.js app
+
+- Import `design-system/tokens.css`, `design-system/icons.css`, and `design-system/react/styles.css` once in your root layout or global CSS.
+- Always compose UI from `design-system/react` components and `design-system/icons` (`Icon`) before writing custom markup. Never recreate `Button`, `Card`, `TextField`, `Select`, `Table`, `Dialog`, etc. with raw HTML or utility classes.
+- Custom component props are lowercase hyphenated (`icon-leading`, `supporting-text`, `on-dismiss`, `action-label`, `on-value-change`, `selected-rows`), not camelCase. See `llms.txt` for the generated export list.
+- `design-system/react` is a `"use client"` entry point for Next.js App Router; keep event/callback props inside Client Components.
+
 ## Current status
 
 - Tokens: done (seed `#68448E`, font Source Sans 3).

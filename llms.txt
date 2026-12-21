@@ -18,6 +18,48 @@
 - React usage: `import { Icon } from "design-system/icons"`; styles come from `design-system/icons.css` and use tokens.
 - Add catalog names to the manifest and run `npm run icons:sync` to regenerate local SVGs and React exports.
 
+## React & Next.js Usage (from react/index.tsx)
+
+- **Import stylesheets once** in your root layout (`app/layout.tsx`) or global CSS, in this order:
+  `import "design-system/tokens.css";`
+  `import "design-system/icons.css";`
+  `import "design-system/react/styles.css";`
+- **Use exported components** from `design-system/react` and icons from `design-system/icons` instead of raw HTML, Tailwind, or custom CSS.
+- **Next.js App Router**: `design-system/react` is a `"use client"` entry point. Safe to import in Server Components for static rendering; wrap interactive usage or callback props (`onChange`, `onClick`, `on-dismiss`, `on-select`, `on-value-change`) in a Client Component.
+- **Prop naming**: Custom design-system props are **lowercase hyphenated** (e.g. `icon-leading`, `supporting-text`, `on-dismiss`, `action-label`, `on-value-change`, `selected-rows`), never camelCase.
+
+### Exported React Components
+- `Alert`: `tone`, `title`, `description`, `dismissible`, `on-dismiss`, `action`
+- `Avatar`: `src`, `alt`, `initials`, `size`, `content`, `status`
+- `AvatarGroup`: `avatars`, `max`
+- `Badge`: `type`, `value`, `tone`, `children`
+- `Breadcrumbs`: `items`, `href`
+- `Button`: `variant`, `size`, `state`, `label`, `icon-leading`, `icon-trailing`
+- `Card`: `variant`, `interactive`, `state`, `href`
+- `Checkbox`: `checked`, `defaultChecked`, `state`, `icon`
+- `Chip`: `selected`, `state`, `label`, `icon-leading`, `icon-trailing`, `on-remove`, `dismiss-label`
+- `Dialog`: `title`, `icon`, `dismissible`, `onClose`, `actions`
+- `Divider`: `orientation`, `inset`, `decorative`
+- `FileTypeIcon`: `type`, `size`
+- `IconButton`: `variant`, `size`, `state`, `icon`
+- `LabeledControl`: `control`, `position`, `label`, `supporting-text`, `state`, `checked`, `name`, `value`, `onChange`
+- `ListRow`: `interactive`, `selected`, `state`, `headline`, `supporting-text`, `leading`, `trailing`
+- `Menu`: `items`, `on-select`, `on-close`, `auto-focus`, `focus-value`
+- `Navigation`: `items`, `active`, `variant`, `title`, `leading`, `trailing`, `section-label`
+- `PhoneField`: `label`, `country`, `variant`, `state`, `supporting-text`, `country-options`, `on-country-change`
+- `Progress`: `value`, `variant`, `size`, `indeterminate`, `label`
+- `Radio`: `checked`, `defaultChecked`, `state`
+- `Select`: `label`, `options`, `variant`, `state`, `open`, `value`, `defaultValue`, `name`, `required`, `supporting-text`, `icon-leading`, `on-value-change`, `on-open-change`
+- `Switch`: `checked`, `defaultChecked`, `state`
+- `Tab`: `value`, `selected`, `on-tab-select`, `count`, `variant`, `state`, `icon-leading`
+- `Table`: `headers`, `rows`, `caption`, `selectable`, `density`, `selected-rows`, `on-selection-change`
+- `Tabs`: `value`, `defaultValue`, `on-value-change`, `variant`, `children`
+- `Tag`: `tone`, `label`, `icon-leading`
+- `TextArea`: `variant`, `state`, `text-configuration`, `label`, `supporting-text`, `counter`
+- `TextField`: `variant`, `state`, `text-configuration`, `label`, `supporting-text`, `icon-leading`, `icon-trailing`
+- `Toast`: `dismissible`, `action-label`, `icon`, `on-dismiss`, `on-action`
+- `Tooltip`: `text`, `placement`, `children`
+
 ## Available CSS Tokens (from css/tokens.css)
 
 ### Semantic Colors

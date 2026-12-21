@@ -83,7 +83,37 @@ function getComponentSpecs() {
     });
 }
 
-function buildLlmsTxt(parsed, specs, iconNames) {
+function getReactExports() {
+  const reactPath = path.join(root, "react", "index.tsx");
+  if (!fs.existsSync(reactPath)) return [];
+  const src = fs.readFileSync(reactPath, "utf8");
+  const propsMap = new Map();
+  for (const m of src.matchAll(/export interface ([A-Za-z0-9]+Props)\b[^{]*\{([^}]*)\}/g)) {
+    const keys = [];
+    for (const part of m[2].split(";")) {
+      const p = part.match(/^\s*(?:"([a-z0-9-]+)"|([a-zA-Z0-9_]+))\??\s*:/);
+      if (p) keys.push(p[1] || p[2]);
+    }
+    propsMap.set(m[1], keys);
+  }
+  const components = [];
+  for (const m of src.matchAll(/export (?:function|const) ([A-Z][A-Za-z0-9]*)\b[\s\S]{0,180}?:\s*([A-Za-z0-9]+Props)\b/g)) {
+    components.push({ name: m[1], props: propsMap.get(m[2]) || [] });
+  }
+  for (const m of src.matchAll(/export const ([A-Z][A-Za-z0-9]*)\s*=\s*React\.forwardRef<[^,]+,\s*([A-Za-z0-9]+Props)>/g)) {
+    if (!components.some((c) => c.name === m[1])) {
+      components.push({ name: m[1], props: propsMap.get(m[2]) || [] });
+    }
+  }
+  for (const m of src.matchAll(/export (?:function|const) ([A-Z][A-Za-z0-9]*)\s*\([^)]*\)\s*(?::|\{)/g)) {
+    if (!components.some((c) => c.name === m[1])) {
+      components.push({ name: m[1], props: propsMap.get(`${m[1]}Props`) || [] });
+    }
+  }
+  return components.sort((a, b) => a.name.localeCompare(b.name));
+}
+
+function buildLlmsTxt(parsed, specs, iconNames, reactExports) {
   const names = [...parsed.lightVars.keys()];
   const group = (prefix) => names.filter((n) => n.startsWith(prefix));
   const seed = parsed.lightVars.get("--ref-color-seed") || "";
@@ -109,6 +139,23 @@ function buildLlmsTxt(parsed, specs, iconNames) {
     `- The local Rounded, weight 400 registry contains ${iconNames.length} symbols listed in [icons/manifest.json](icons/manifest.json).`,
     "- React usage: `import { Icon } from \"design-system/icons\"`; styles come from `design-system/icons.css` and use tokens.",
     "- Add catalog names to the manifest and run `npm run icons:sync` to regenerate local SVGs and React exports.",
+    "",
+    "## React & Next.js Usage (from react/index.tsx)",
+    "",
+    "- **Import stylesheets once** in your root layout (`app/layout.tsx`) or global CSS, in this order:",
+    "  `import \"design-system/tokens.css\";`",
+    "  `import \"design-system/icons.css\";`",
+    "  `import \"design-system/react/styles.css\";`",
+    "- **Use exported components** from `design-system/react` and icons from `design-system/icons` instead of raw HTML, Tailwind, or custom CSS.",
+    "- **Next.js App Router**: `design-system/react` is a `\"use client\"` entry point. Safe to import in Server Components for static rendering; wrap interactive usage or callback props (`onChange`, `onClick`, `on-dismiss`, `on-select`, `on-value-change`) in a Client Component.",
+    "- **Prop naming**: Custom design-system props are **lowercase hyphenated** (e.g. `icon-leading`, `supporting-text`, `on-dismiss`, `action-label`, `on-value-change`, `selected-rows`), never camelCase.",
+    "",
+    "### Exported React Components",
+    ...reactExports.map((c) =>
+      c.props.length
+        ? `- \`${c.name}\`: ${c.props.map((p) => `\`${p}\``).join(", ")}`
+        : `- \`${c.name}\``
+    ),
     "",
     "## Available CSS Tokens (from css/tokens.css)",
     "",
@@ -617,9 +664,10 @@ function main() {
   const parsed = parseTokensCss(tokensCss);
   const specs = getComponentSpecs();
   const iconNames = JSON.parse(readUtf8("icons/manifest.json")).icons;
+  const reactExports = getReactExports();
 
   // 1. Generate llms.txt first so Export includes the fresh build artifact
-  const llmsTxt = buildLlmsTxt(parsed, specs, iconNames);
+  const llmsTxt = buildLlmsTxt(parsed, specs, iconNames, reactExports);
   writeUtf8("llms.txt", llmsTxt);
 
   // 2. Foundations -> preview/index.html

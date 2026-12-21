@@ -34,6 +34,7 @@ The package exposes generated tokens, local icons, and the React components. Onc
 
 ```css
 @import "design-system/tokens.css";
+@import "design-system/icons.css";
 @import "design-system/react/styles.css";
 ```
 
@@ -57,6 +58,12 @@ import { Icon } from "design-system/icons";
 ```
 
 See [packaging decisions](docs/packaging.md) for the target package shape, theme strategy, icon source, and release requirements. This project is licensed under Apache 2.0; third-party icon assets retain their upstream license.
+
+### AI agent setup in consumer apps
+
+When using this package in a separate app repository, add this to that app's `AGENTS.md` or `CLAUDE.md` so AI agents don't skip `node_modules/`:
+
+> Before building or styling any UI, read `node_modules/design-system/llms.txt` and `node_modules/design-system/AGENTS.md`. Use components from `design-system/react` and icons from `design-system/icons` only.
 
 ## React preview
 
